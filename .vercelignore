@@ -1,0 +1,44 @@
+# 开发依赖和缓存
+node_modules
+npm-debug.log
+yarn-error.log
+.pnpm-debug.log
+
+# 本地环境文件
+.env.local
+.env.*.local
+
+# 旧版后端（不再使用）
+server/
+
+# 编辑器配置
+.idea
+.vscode
+*.swp
+*.swo
+*~
+
+# 操作系统文件
+.DS_Store
+Thumbs.db
+
+# 日志文件
+*.log
+logs/
+
+# 测试文件
+coverage/
+.nyc_output/
+
+# 构建输出（Vercel 会自动构建）
+# dist/  # 注意：Vercel 需要 dist 目录作为输出
+
+# 其他
+.git
+.gitignore
+README.md
+VERCEL_DEPLOY.md
+AGENTS.md
+LICENSE
+*.md
+images/
