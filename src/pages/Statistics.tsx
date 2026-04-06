@@ -1,7 +1,7 @@
 import React, { useState, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ChevronLeft, ChevronRight, Download, X, Save } from 'lucide-react';
-import { TrendChart } from '../components';
+import { ChevronLeft, ChevronRight, Download, X, Save, Image as ImageIcon } from 'lucide-react';
+import { TrendChart, PosterGenerator } from '../components';
 import { AppData, DailyRecord } from '../types';
 import { calculateMonthlyStats, exportToCSV, getMonthString, calculateReward } from '../utils';
 import { format, addMonths, subMonths, startOfMonth, endOfMonth, eachDayOfInterval, getDay } from 'date-fns';
@@ -19,6 +19,7 @@ export const Statistics: React.FC<StatisticsProps> = ({ data, onUpdateRecord, se
   const [editingDate, setEditingDate] = useState<string | null>(null);
   const [editSteps, setEditSteps] = useState('');
   const [editWeight, setEditWeight] = useState('');
+  const [showPosterGenerator, setShowPosterGenerator] = useState(false);
 
   const monthStr = getMonthString(currentMonth);
   const year = currentMonth.getFullYear();
@@ -118,14 +119,26 @@ export const Statistics: React.FC<StatisticsProps> = ({ data, onUpdateRecord, se
           <h2 className="text-2xl font-bold text-[#1d1d1f]">统计</h2>
           <p className="text-[#6e6e73] text-sm">查看您的运动数据</p>
         </div>
-        <motion.button
-          onClick={handleExport}
-          className="p-3 rounded-2xl bg-[#f5f5f7] text-[#6e6e73] hover:text-[#ff6b35] hover:bg-[#fff5f2] transition-colors"
-          whileHover={{ scale: 1.05 }}
-          whileTap={{ scale: 0.95 }}
-        >
-          <Download className="w-5 h-5" />
-        </motion.button>
+        <div className="flex items-center gap-2">
+          <motion.button
+            onClick={() => setShowPosterGenerator(true)}
+            className="p-3 rounded-2xl bg-[#f5f5f7] text-[#6e6e73] hover:text-[#ff6b35] hover:bg-[#fff5f2] transition-colors"
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.95 }}
+            title="生成海报"
+          >
+            <ImageIcon className="w-5 h-5" />
+          </motion.button>
+          <motion.button
+            onClick={handleExport}
+            className="p-3 rounded-2xl bg-[#f5f5f7] text-[#6e6e73] hover:text-[#ff6b35] hover:bg-[#fff5f2] transition-colors"
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.95 }}
+            title="导出数据"
+          >
+            <Download className="w-5 h-5" />
+          </motion.button>
+        </div>
       </div>
 
       {/* Month Navigation */}
@@ -330,6 +343,14 @@ export const Statistics: React.FC<StatisticsProps> = ({ data, onUpdateRecord, se
         <h3 className="text-lg font-bold text-[#1d1d1f] mb-4">月度趋势</h3>
         <TrendChart records={monthRecords} days={30} type="steps" height={200} />
       </div>
+
+      {/* Poster Generator Modal */}
+      <PosterGenerator
+        isOpen={showPosterGenerator}
+        onClose={() => setShowPosterGenerator(false)}
+        currentMonth={currentMonth}
+        dailyRecords={data.dailyRecords}
+      />
     </motion.div>
   );
 };

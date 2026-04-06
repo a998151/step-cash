@@ -9,3 +9,4 @@ export { WeeklyCalendar } from './WeeklyCalendar';
 export { MonthlyStatsCard } from './MonthlyStatsCard';
 export { WeightInput } from './WeightInput';
 export { WeightChart } from './WeightChart';
+export { PosterGenerator } from './PosterGenerator';
